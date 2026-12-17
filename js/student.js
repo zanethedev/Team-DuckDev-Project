@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!activeRecord) {
                 showFeedback(
-                    `No active sign-out found for Student #${student.number}. Please Sign Out when leaving.`,
+                    'The sign-in button is for when you return to class. Please click sign-out when you leave class.',
                     "red"
                 );
                 return;

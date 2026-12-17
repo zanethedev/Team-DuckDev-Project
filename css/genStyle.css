@@ -198,6 +198,7 @@ th, td {
     color: #34445a;
     cursor: pointer;
     margin: 2px;
+    
 }
 
 .table-action:hover {
@@ -215,6 +216,50 @@ th, td {
 .delete-action:hover {
     background: #f4e8e8;
     border-color: #dfc1c1;
+}
+
+/* Table controls */
+.table-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 10px;
+    column-gap: 12px;
+}
+
+.table-controls h2 {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    margin: 0;
+    white-space: nowrap;
+}
+
+#minimizeNamesButton {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #34445a;
+    background: #f1f3f6;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+#minimizeNamesButton:hover {
+    background: #e2e7ed;
+}
+
+#recordsTableElement.name-column-minimized .student-name-column {
+    display: none;
 }
 
 /* ============================= */
@@ -283,6 +328,30 @@ th, td {
         flex: 1 1 40%;
         width: auto;
         margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .table-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .table-controls h2 {
+            order: 1;
+            white-space: normal;
+            text-align: center;
+        }
+
+        #minimizeNamesButton {
+            order: 2;
+            align-self: flex-start;
+            width: auto;
+            min-height: 38px;
+            font-size: 14px;
+        }
     }
 }
 

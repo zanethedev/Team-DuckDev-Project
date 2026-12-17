@@ -51,6 +51,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const todayString = formatDate(new Date());
 
+    const minimizeNamesButton = document.getElementById("minimizeNamesButton");
+    const recordsTableElement = document.getElementById("recordsTableElement");
+
+    if (minimizeNamesButton && recordsTableElement) {
+        minimizeNamesButton.addEventListener("click", () => {
+            const isMinimized = recordsTableElement.classList.toggle(
+                "name-column-minimized"
+            );
+
+            minimizeNamesButton.textContent = isMinimized
+                ? "Expand Names"
+                : "Minimize Names";
+        });
+    }
+
     // Allow viewing the past 14 days
     const oldestDate = new Date();
     oldestDate.setDate(oldestDate.getDate() - 13);
@@ -247,6 +262,8 @@ function showPeriod(periodNumber) {
 
         const nameCell = document.createElement("td");
         nameCell.textContent = record.studentName;
+        nameCell.classList.add("student-name-column");
+        nameCell.title = record.studentName;
 
         const numberCell = document.createElement("td");
         numberCell.textContent = record.studentNumber;

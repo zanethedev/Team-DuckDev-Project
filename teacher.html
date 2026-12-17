@@ -21,7 +21,6 @@
         </div>
 
     </div>
-    </div>
 
     <main class="content-panel">
 
@@ -53,12 +52,25 @@
 
             <br><br>
 
-            <h2 id="periodTitle">Period 1 Records</h2>
+            <div class="table-controls">
+                <button type="button" id="minimizeNamesButton">
+                    Minimize Names
+                </button>
 
-            <table border="1">
+                <h2 id="periodTitle">Period 1 Records</h2>
+
+                <div class="table-controls-spacer"></div>
+            </div>
+
+                <div class="table-controls-spacer"></div>
+            </div>
+
+            <br>
+
+            <table border="1" id="recordsTableElement">
                 <thead>
                     <tr>
-                        <th>Student Name</th>
+                        <th class="student-name-column">Student Name</th>
                         <th>Student Number</th>
                         <th>Sign-Out Time</th>
                         <th>Sign-In Time</th>
