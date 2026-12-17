@@ -22,7 +22,7 @@ ICS4UO Team Development Project
 - View student sign-out records organized by school date and period.
 - Select different periods to view their corresponding records.
 - Use the date selector in the top right to view records from previous school days.
-  - (Note: Only the past 14 days of records are stored)
+  - (Note: Only the past 14 days of records are stored individually)
 - Edit Tool:
   - Correct existing student information and/or sign-out/sign-in times
 - Delete Tool:
