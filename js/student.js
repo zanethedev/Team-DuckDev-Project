@@ -37,6 +37,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const signOutBtn = buttons[0];
     const signInBtn = buttons[1];
 
+    let signOutCooldown = false;
+
+    function startSignOutCooldown() {
+        signOutCooldown = true;
+        let secondsLeft = 5;
+
+        signOutBtn.disabled = true;
+        signOutBtn.textContent = `Wait ${secondsLeft}s`;
+
+        const countdown = setInterval(() => {
+            secondsLeft--;
+
+            if (secondsLeft > 0) {
+                signOutBtn.textContent = `Wait ${secondsLeft}s`;
+            } else {
+                clearInterval(countdown);
+                signOutCooldown = false;
+                signOutBtn.disabled = false;
+                signOutBtn.textContent = "Sign Out";
+            }
+        }, 1000);
+    }
+
     const feedbackMsg = document.createElement("p");
     feedbackMsg.style.fontWeight = "bold";
     document.querySelector("form").appendChild(feedbackMsg);
@@ -105,6 +128,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // STUDENT SIGNS OUT
     signOutBtn.addEventListener("click", async () => {
+
+        if (signOutCooldown) return;
+
         const student = validateInputs();
         if (!student) return;
 
@@ -126,6 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
                 return;
             }
+
+            // Start cooldown only when proceeding with sign-out
+            startSignOutCooldown();
 
             const currentPeriod = getCurrentPeriod(now);
 
