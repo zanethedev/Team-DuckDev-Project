@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Student Usage Summaries</title>
+
+    <link rel="stylesheet" href="css/genStyle.css">
+    <script type="module" src="js/summary.js"></script>
+
+    <style>
+        .summary-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            width: 100%;
+            align-items: start;
+        }
+
+        .summary-container {
+            min-width: 0;
+            overflow-x: auto;
+        }
+
+        .summary-container table {
+            display: table;
+            width: 100%;
+            margin: 10px 0;
+            border-collapse: collapse;
+        }
+
+        @media (max-width: 700px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navigation-header">
+        <a href="teacher.html">Return to Teacher Dashboard</a>
+    </div>
+
+    <main class="content-panel">
+
+        <h1>Student Usage Summaries</h1>
+
+        <div class="summary-grid">
+
+            <!-- Monthly Summary -->
+            <div class="summary-container">
+
+                <h2>Monthly Summary</h2>
+
+                <label for="summaryMonth">Select Month:</label>
+                <input type="month" id="summaryMonth">
+
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th># of Signouts</th>
+                            <th>Total Time Out</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="monthlySummaryTable"></tbody>
+                </table>
+
+                <p id="monthlySummaryStatus"></p>
+
+            </div>
+
+            <!-- Semester Summary -->
+            <div class="summary-container">
+
+                <h2>Semester Summary</h2>
+
+                <p id="semesterTitle"></p>
+
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th># of Signouts</th>
+                            <th>Total Time Out</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="semesterSummaryTable"></tbody>
+                </table>
+
+                <p id="semesterSummaryStatus"></p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

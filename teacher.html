@@ -38,7 +38,7 @@
             </form>
         </section>
 
-        <!-- Teacher Dashboard -->
+                <!-- Teacher Dashboard -->
         <section id="dashboardSection" hidden>
 
             <h1 id="date"></h1>
@@ -53,6 +53,7 @@
             <br><br>
 
             <div class="table-controls">
+
                 <button type="button" id="minimizeNamesButton">
                     Minimize Names
                 </button>
@@ -60,9 +61,7 @@
                 <h2 id="periodTitle">Period 1 Records</h2>
 
                 <div class="table-controls-spacer"></div>
-            </div>
 
-                <div class="table-controls-spacer"></div>
             </div>
 
             <br>
@@ -85,46 +84,51 @@
         </section>
 
 
-    
-    <section id="editSection" hidden>
-        <h3>Edit Student Record</h3>
+        <!-- Edit Student Record -->
+        <section id="editSection" hidden>
 
-        <form id="editForm">
+            <h3>Edit Student Record</h3>
 
-            <div class="edit-row">
-                <div class="edit-field">
-                    <label for="editName">Student Name:</label>
-                    <input type="text" id="editName" required>
+            <form id="editForm">
+
+                <div class="edit-row">
+                    <div class="edit-field">
+                        <label for="editName">Student Name:</label>
+                        <input type="text" id="editName" required>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="editNumber">Student Number:</label>
+                        <input type="text" id="editNumber" required>
+                    </div>
                 </div>
 
-                <div class="edit-field">
-                    <label for="editNumber">Student Number:</label>
-                    <input type="text" id="editNumber" required>
+                <div class="edit-row">
+                    <div class="edit-field">
+                        <label for="editOutTime">Sign-Out Time:</label>
+                        <input type="text" id="editOutTime" required>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="editInTime">Sign-In Time:</label>
+                        <input type="text" id="editInTime">
+                    </div>
                 </div>
-            </div>
 
-            <div class="edit-row">
-                <div class="edit-field">
-                    <label for="editOutTime">Sign-Out Time:</label>
-                    <input type="text" id="editOutTime" required>
+                <div class="edit-buttons">
+                    <button type="submit">Save Changes</button>
+                    <button type="button" id="cancelEdit">Cancel</button>
                 </div>
 
-                <div class="edit-field">
-                    <label for="editInTime">Sign-In Time:</label>
-                    <input type="text" id="editInTime">
-                </div>
-            </div>
+            </form>
 
-            <div class="edit-buttons">
-                <button type="submit">Save Changes</button>
-                <button type="button" id="cancelEdit">Cancel</button>
-            </div>
+        </section>
 
-        </form>
+        <br><br>
+        <a href="summary.html">View Student Usage Summaries</a>
+
     </section>
-
-
-
+    
     </main>
 </body>
 </html>

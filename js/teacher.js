@@ -7,7 +7,8 @@ import {
     onSnapshot,
     updateDoc,
     deleteDoc,
-    doc
+    doc,
+    getDocs
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // Teacher login password
